@@ -47,21 +47,4 @@ export async function POST(req: Request) {
   }
 }
 
-// GET method will be used for the admin dashboard (protected later)
-export async function GET() {
-  try {
-    const registrations = await prisma.registration.findMany({
-      orderBy: {
-        createdAt: "desc",
-      },
-    });
-
-    return NextResponse.json({ registrations });
-  } catch (error) {
-    console.error("Failed to fetch registrations:", error);
-    return NextResponse.json(
-      { error: "Konnte Registrierungen nicht laden." },
-      { status: 500 }
-    );
-  }
-}
+// GET method removed - admin dashboard now fetches data directly via Server Component
