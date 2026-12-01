@@ -5,10 +5,11 @@ import { motion, AnimatePresence } from "framer-motion";
 
 export default function FloatingButton() {
   const [isVisible, setIsVisible] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      // Show button after scrolling past a certain point (e.g. 500px or past hero)
+      // Show button after scrolling past a certain point (e.g. 300px)
       if (window.scrollY > 300) {
         setIsVisible(true);
       } else {
@@ -16,13 +17,23 @@ export default function FloatingButton() {
       }
     };
 
+    const handleModalOpen = () => setIsModalOpen(true);
+    const handleModalClose = () => setIsModalOpen(false);
+
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("openTicketModal", handleModalOpen);
+    window.addEventListener("closeTicketModal", handleModalClose);
+    
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("openTicketModal", handleModalOpen);
+      window.removeEventListener("closeTicketModal", handleModalClose);
+    };
   }, []);
 
   return (
     <AnimatePresence>
-      {isVisible && (
+      {isVisible && !isModalOpen && (
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}

@@ -28,6 +28,18 @@ export default function TicketModal() {
     };
   }, []);
 
+  // Lock body scroll when modal is open to fix iOS Safari input focus bugs
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [isOpen]);
+
   const closeModal = () => {
     setIsOpen(false);
     setTimeout(() => {
