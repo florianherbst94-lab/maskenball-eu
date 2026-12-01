@@ -5,12 +5,12 @@ import { Prisma } from "@prisma/client";
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { firstName, email, instagram } = body;
+    const { firstName, lastName, email, instagram } = body;
 
     // Validate input
-    if (!firstName || !email) {
+    if (!firstName || !lastName || !email) {
       return NextResponse.json(
-        { error: "Vorname und E-Mail sind erforderlich." },
+        { error: "Vorname, Nachname und E-Mail sind erforderlich." },
         { status: 400 }
       );
     }
@@ -19,6 +19,7 @@ export async function POST(req: Request) {
     const registration = await prisma.registration.create({
       data: {
         firstName,
+        lastName,
         email,
         instagram: instagram || null,
       },

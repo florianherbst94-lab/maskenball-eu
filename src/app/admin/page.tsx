@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 type Registration = {
   id: string;
   firstName: string;
+  lastName: string;
   email: string;
   instagram: string | null;
   createdAt: Date;
@@ -111,6 +112,7 @@ export default async function AdminPage() {
               <tr className="border-b border-white/10 text-gold/80 text-xs tracking-widest uppercase bg-white/5">
                 <th className="py-4 px-4 font-normal">Datum</th>
                 <th className="py-4 px-4 font-normal">Vorname</th>
+                <th className="py-4 px-4 font-normal">Nachname</th>
                 <th className="py-4 px-4 font-normal">E-Mail</th>
                 <th className="py-4 px-4 font-normal">Instagram</th>
               </tr>
@@ -118,7 +120,7 @@ export default async function AdminPage() {
             <tbody>
               {registrations.length === 0 ? (
                 <tr>
-                  <td colSpan={4} className="py-8 text-center text-white/40 italic">
+                  <td colSpan={5} className="py-8 text-center text-white/40 italic">
                     Noch keine Registrierungen vorhanden.
                   </td>
                 </tr>
@@ -135,6 +137,7 @@ export default async function AdminPage() {
                       })}
                     </td>
                     <td className="py-4 px-4 font-medium">{reg.firstName}</td>
+                    <td className="py-4 px-4 font-medium">{reg.lastName}</td>
                     <td className="py-4 px-4 text-white/80">{reg.email}</td>
                     <td className="py-4 px-4 text-white/80">
                       {reg.instagram ? (

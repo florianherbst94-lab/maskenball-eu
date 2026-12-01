@@ -9,6 +9,7 @@ export default function TicketModal() {
   const [isOpen, setIsOpen] = useState(false);
   const [formData, setFormData] = useState({
     firstName: "",
+    lastName: "",
     email: "",
     instagram: ""
   });
@@ -51,7 +52,7 @@ export default function TicketModal() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!formData.firstName || !formData.email) {
+    if (!formData.firstName || !formData.lastName || !formData.email) {
       setErrorMessage("Bitte fülle alle Pflichtfelder aus.");
       return;
     }
@@ -75,7 +76,7 @@ export default function TicketModal() {
       }
 
       setStatus("success");
-      setFormData({ firstName: "", email: "", instagram: "" });
+      setFormData({ firstName: "", lastName: "", email: "", instagram: "" });
     } catch (error) {
       setStatus("error");
       setErrorMessage(error instanceof Error ? error.message : "Ein Fehler ist aufgetreten.");
@@ -166,7 +167,7 @@ export default function TicketModal() {
                         className="py-8"
                       >
                         <p className="text-gold text-sm tracking-[0.15em] uppercase mb-4">
-                          Dein Platz auf der Liste ist gesichert.
+                          Deine Voranmeldung war erfolgreich.
                         </p>
                         <p className="text-ivory/70 font-light leading-relaxed max-w-md mx-auto text-sm">
                           Wir werden dich rechtzeitig kontaktieren, sobald sich die Tore für den Ticketvorverkauf öffnen.
@@ -191,6 +192,15 @@ export default function TicketModal() {
                             value={formData.firstName}
                             onChange={handleChange}
                             placeholder="VORNAME*"
+                            required
+                            className="w-full bg-black/80 border border-white/20 px-5 py-3 text-[16px] md:text-xs tracking-widest text-white placeholder:text-white/40 focus:outline-none focus:border-gold/80 transition-colors pointer-events-auto touch-manipulation"
+                          />
+                          <input
+                            type="text"
+                            name="lastName"
+                            value={formData.lastName}
+                            onChange={handleChange}
+                            placeholder="NACHNAME*"
                             required
                             className="w-full bg-black/80 border border-white/20 px-5 py-3 text-[16px] md:text-xs tracking-widest text-white placeholder:text-white/40 focus:outline-none focus:border-gold/80 transition-colors pointer-events-auto touch-manipulation"
                           />
