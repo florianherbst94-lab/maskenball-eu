@@ -57,6 +57,7 @@ export const metadata: Metadata = {
 import AudioPlayer from "@/components/ui/AudioPlayer";
 import FloatingButton from "@/components/ui/FloatingButton";
 import TicketModal from "@/components/ui/TicketModal";
+import AnalyticsTracker from "@/components/analytics/AnalyticsTracker";
 
 export default function RootLayout({
   children,
@@ -67,6 +68,7 @@ export default function RootLayout({
     <html lang="de" className={`${cormorant.variable} ${inter.variable} ${ballet.variable} scroll-smooth`}>
       <body className="bg-black text-ivory min-h-screen flex flex-col antialiased selection:bg-gold selection:text-black">
         {children}
+        <AnalyticsTracker />
         <AudioPlayer />
         <TicketModal />
         <FloatingButton />

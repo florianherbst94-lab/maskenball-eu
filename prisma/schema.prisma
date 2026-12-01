@@ -14,3 +14,10 @@ model Registration {
   instagram String?
   createdAt DateTime @default(now())
 }
+
+model AnalyticsEvent {
+  id        String   @id @default(cuid())
+  type      String   
+  path      String?
+  createdAt DateTime @default(now())
+}
