@@ -10,7 +10,7 @@ datasource db {
 model Registration {
   id        String   @id @default(cuid())
   firstName String
-  lastName  String
+  lastName  String   @default("")
   email     String   @unique
   instagram String?
   createdAt DateTime @default(now())
